@@ -93,15 +93,16 @@
   @media (max-width:560px){ .nav-links a{display:none;} }
   .lang{
     display:inline-flex; margin-left:6px; padding:0; cursor:pointer;
-    background:transparent; border:1px solid var(--line); border-radius:999px;
-    overflow:hidden; font-family:inherit;
+    background:rgba(232,169,92,0.07); border:1px solid rgba(232,169,92,0.35);
+    border-radius:999px; overflow:hidden; font-family:inherit;
+    transition:border-color .25s, box-shadow .25s;
   }
   .lang span{
-    padding:7px 11px; font-size:12px; letter-spacing:0.06em;
-    color:var(--faint); transition:color .25s, background .25s;
+    padding:7px 11px; font-size:12px; letter-spacing:0.06em; font-weight:500;
+    color:var(--amber-hi); transition:color .25s, background .25s;
   }
-  .lang span.on{background:var(--glass-hi); color:var(--ink);}
-  .lang:hover{border-color:rgba(232,169,92,0.5);}
+  .lang span.on{background:var(--amber); color:#161006;}
+  .lang:hover{border-color:var(--amber); box-shadow:0 0 18px var(--glow);}
 
   /* ---------- Hero ---------- */
   .hero{position:relative; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden;}
