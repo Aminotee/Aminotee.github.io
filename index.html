@@ -95,6 +95,17 @@
   }
   .nav-links a.nav-cta:hover{background:var(--amber-hi);}
   @media (max-width:720px){ .nav-links a:not(.nav-cta){display:none;} }
+  .lang{
+    display:inline-flex; margin-left:6px; padding:0; cursor:pointer;
+    background:transparent; border:1px solid var(--line); border-radius:999px;
+    overflow:hidden; font-family:inherit;
+  }
+  .lang span{
+    padding:7px 11px; font-size:12px; letter-spacing:0.06em;
+    color:var(--faint); transition:color .25s, background .25s;
+  }
+  .lang span.on{background:var(--glass-hi); color:var(--ink);}
+  .lang:hover{border-color:rgba(232,169,92,0.5);}
 
   /* ---------- Hero ---------- */
   .hero{position:relative; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden;}
@@ -345,10 +356,13 @@
 <nav>
   <a class="nav-logo" href="#top">Aminotee<span>.</span></a>
   <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#videos">Watch</a>
-    <a href="#repertoire">Repertoire</a>
-    <a class="nav-cta" href="#contact">Book</a>
+    <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#videos" data-i18n="navWatch">Watch</a>
+    <a href="#repertoire" data-i18n="navRep">Repertoire</a>
+    <a class="nav-cta" href="#contact" data-i18n="navBook">Book</a>
+    <button class="lang" id="langToggle" type="button" aria-label="Language / Langue">
+      <span data-lang="en">EN</span><span data-lang="fr">FR</span>
+    </button>
   </div>
 </nav>
 
@@ -356,13 +370,13 @@
   <img class="hero-photo" src="assets/hero.jpg" alt="Aminotee at the grand piano">
   <div class="hero-overlay"></div>
   <div class="hero-inner">
-    <div class="hero-pill">Pianist · Live sets</div>
+    <div class="hero-pill" data-i18n="heroPill">Pianist · Live sets</div>
     <h1>Aminotee</h1>
-    <p class="tagline">Live piano for hotel lounges, bars and private events — jazz standards, sentimental classics, and Andalusian-flavored sets built for the room.</p>
-    <p class="tagline-fr">Pianiste pour hôtels, bars et événements privés</p>
+    <p class="tagline" data-i18n="heroTag">Live piano for hotel lounges, bars and private events — jazz standards, sentimental classics, and Andalusian-flavored sets built for the room.</p>
+    <p class="tagline-fr" data-i18n="heroTagAlt">Pianiste pour hôtels, bars et événements privés</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#videos">Watch &amp; listen</a>
-      <a class="btn btn-ghost" href="#contact">Book an evening</a>
+      <a class="btn btn-primary" href="#videos" data-i18n="ctaWatch">Watch &amp; listen</a>
+      <a class="btn btn-ghost" href="#contact" data-i18n="ctaBook">Book an evening</a>
     </div>
   </div>
 </header>
@@ -370,18 +384,18 @@
 <div class="wrap">
 
   <section id="about">
-    <div class="section-head reveal"><span class="kicker">01 — About</span><h2>Music for the room</h2></div>
+    <div class="section-head reveal"><span class="kicker" data-i18n="k1">01 — About</span><h2 data-i18n="h1">Music for the room</h2></div>
     <div class="about-grid">
       <img class="about-photo reveal" src="assets/about.jpg" alt="Aminotee performing at the keyboard">
       <div class="about-text reveal">
-        <p><strong>Aminotee</strong> is a pianist playing for hotel lounges, bars, restaurants and private functions. The set list is built around what a room actually wants to hear while it eats, talks and relaxes: warm jazz standards, familiar sentimental pieces and smooth lounge material — plus Andalusian and Arabic-flavored pieces that most touring lounge pianists don't carry, giving venues something locally distinctive.</p>
-        <p style="margin-top:16px">Alongside the standards, I <strong>compose original music</strong> — soft ambient pieces, jazz and blues — which means a venue can have its own sound rather than a playlist everyone has already heard.</p>
+        <p data-i18n-html="aboutP1"><strong>Aminotee</strong> is a pianist playing for hotel lounges, bars, restaurants and private functions. The set list is built around what a room actually wants to hear while it eats, talks and relaxes: warm jazz standards, familiar sentimental pieces and smooth lounge material — plus Andalusian and Arabic-flavored pieces that most touring lounge pianists don't carry, giving venues something locally distinctive.</p>
+        <p style="margin-top:16px" data-i18n-html="aboutP2">Alongside the standards, I <strong>compose original music</strong> — soft ambient pieces, jazz and blues — which means a venue can have its own sound rather than a playlist everyone has already heard.</p>
         <div class="about-tags">
-          <span class="tag-pill">Jazz standards</span>
-          <span class="tag-pill">Lounge &amp; bar sets</span>
-          <span class="tag-pill">Andalusian · Arabic</span>
-          <span class="tag-pill">Original compositions</span>
-          <span class="tag-pill">Requests live</span>
+          <span class="tag-pill" data-i18n="tag1">Jazz standards</span>
+          <span class="tag-pill" data-i18n="tag2">Lounge &amp; bar sets</span>
+          <span class="tag-pill" data-i18n="tag3">Andalusian · Arabic</span>
+          <span class="tag-pill" data-i18n="tag4">Original compositions</span>
+          <span class="tag-pill" data-i18n="tag5">Requests live</span>
         </div>
       </div>
     </div>
@@ -389,11 +403,11 @@
 
   <figure class="band reveal">
     <img src="assets/library-band.jpg" alt="Aminotee playing at a library hall performance">
-    <figcaption class="band-caption">Live · Library hall</figcaption>
+    <figcaption class="band-caption" data-i18n="bandCap">Live · Library hall</figcaption>
   </figure>
 
   <section id="videos">
-    <div class="section-head reveal"><span class="kicker">02 — Watch &amp; Listen</span><h2>Live moments</h2></div>
+    <div class="section-head reveal"><span class="kicker" data-i18n="k2">02 — Watch &amp; Listen</span><h2 data-i18n="h2">Live moments</h2></div>
     <!--
       HOW TO ADD MORE VIDEOS:
       1) Put an .mp4 in the /videos folder of this repo, add a poster image in /assets,
@@ -404,29 +418,29 @@
       <div class="video-col">
         <div class="card video-card reveal">
           <video class="video-frame" style="aspect-ratio:1080/1920" controls preload="metadata" playsinline poster="assets/perfm1-poster.jpg" src="videos/perfm1.mp4"></video>
-          <p class="video-caption"><span class="video-tag">Performance</span>Live set</p>
+          <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc1">Live set</span></p>
         </div>
       </div>
       <div class="video-col">
         <div class="card video-card reveal">
           <video class="video-frame" style="aspect-ratio:1080/1422" controls preload="metadata" playsinline poster="assets/solos1-poster.jpg" src="videos/solos1.mp4"></video>
-          <p class="video-caption"><span class="video-tag">Solo</span>Solo piano</p>
+          <p class="video-caption"><span class="video-tag" data-i18n="vt2">Solo</span><span data-i18n="vc2">Solo piano</span></p>
         </div>
         <div class="card video-card reveal">
           <video class="video-frame" style="aspect-ratio:1080/856" controls preload="metadata" playsinline poster="assets/solos2-poster.jpg" src="videos/solos2.mp4"></video>
-          <p class="video-caption"><span class="video-tag">Duo</span>Piano &amp; violin</p>
+          <p class="video-caption"><span class="video-tag" data-i18n="vt3">Duo</span><span data-i18n="vc3">Piano &amp; violin</span></p>
         </div>
       </div>
     </div>
   </section>
 
   <section id="repertoire">
-    <div class="section-head reveal"><span class="kicker">03 — Repertoire</span><h2>Six sets, one evening</h2></div>
-    <p class="rep-hint">Tap a title for its chords, or the Spotify icon to hear it.</p>
+    <div class="section-head reveal"><span class="kicker" data-i18n="k3">03 — Repertoire</span><h2 data-i18n="h3">Six sets, one evening</h2></div>
+    <p class="rep-hint" data-i18n="repHint">Tap a title for its chords, or the Spotify icon to hear it.</p>
     <div class="rep-grid">
       <div class="card rep-card reveal">
         <span class="set">Set 01</span>
-        <h3>Jazz Standards</h3>
+        <h3 data-i18n="s1">Jazz Standards</h3>
         <ul>
           <li><a href="https://tabs.ultimate-guitar.com/tab/frank-sinatra/fly-me-to-the-moon-chords-327721" target="_blank" rel="noopener">Fly Me to the Moon</a><a class="sp" href="https://open.spotify.com/track/1orbpXnRLZOLTWADeOkBz1" target="_blank" rel="noopener" aria-label="Fly Me to the Moon on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
           <li><a href="https://tabs.ultimate-guitar.com/tab/misc-traditional/autumn-leaves-chords-1966069" target="_blank" rel="noopener">Autumn Leaves</a><a class="sp" href="https://open.spotify.com/search/Autumn%20Leaves" target="_blank" rel="noopener" aria-label="Autumn Leaves on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
@@ -443,7 +457,7 @@
       </div>
       <div class="card rep-card reveal">
         <span class="set">Set 02</span>
-        <h3>Sentimental Classics</h3>
+        <h3 data-i18n="s2">Sentimental Classics</h3>
         <ul>
           <li><a href="https://tabs.ultimate-guitar.com/tab/ben-e-king/stand-by-me-chords-73005" target="_blank" rel="noopener">Stand By Me</a><a class="sp" href="https://open.spotify.com/search/Stand%20By%20Me%20Ben%20E.%20King" target="_blank" rel="noopener" aria-label="Stand By Me on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
           <li><a href="https://tabs.ultimate-guitar.com/tab/bob-dylan/knockin-on-heavens-door-chords-66587" target="_blank" rel="noopener">Knockin' on Heaven's Door</a><a class="sp" href="https://open.spotify.com/search/Knockin%27%20on%20Heaven%27s%20Door%20Bob%20Dylan%20/%20Guns%20N%27%20Roses" target="_blank" rel="noopener" aria-label="Knockin&#x27; on Heaven&#x27;s Door on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
@@ -460,7 +474,7 @@
       </div>
       <div class="card rep-card reveal">
         <span class="set">Set 03</span>
-        <h3>Smooth Lounge</h3>
+        <h3 data-i18n="s3">Smooth Lounge</h3>
         <ul>
           <li><a href="https://tabs.ultimate-guitar.com/tab/ed-sheeran/perfect-chords-1956589" target="_blank" rel="noopener">Perfect</a><a class="sp" href="https://open.spotify.com/search/Perfect%20Ed%20Sheeran" target="_blank" rel="noopener" aria-label="Perfect on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
           <li><a href="https://tabs.ultimate-guitar.com/tab/misc-soundtrack/la-la-land-city-of-stars-chords-1860368" target="_blank" rel="noopener">City of Stars</a><a class="sp" href="https://open.spotify.com/search/City%20of%20Stars%20La%20La%20Land" target="_blank" rel="noopener" aria-label="City of Stars on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
@@ -481,7 +495,7 @@
       </div>
       <div class="card rep-card reveal rep-more">
         <span class="set">Set 04</span>
-        <h3>Classical</h3>
+        <h3 data-i18n="s4">Classical</h3>
         <ul>
           <li><a href="https://tabs.ultimate-guitar.com/tab/ludovico-einaudi/experience-tabs-2027143" target="_blank" rel="noopener">Experience</a><a class="sp" href="https://open.spotify.com/search/Experience%20Ludovico%20Einaudi" target="_blank" rel="noopener" aria-label="Experience on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
           <li><a href="https://tabs.ultimate-guitar.com/tab/gibran-alcocer/idea-22-chords-5199567" target="_blank" rel="noopener">Idea 22</a><a class="sp" href="https://open.spotify.com/search/Idea%2022%20Ludovico%20Einaudi" target="_blank" rel="noopener" aria-label="Idea 22 on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
@@ -494,8 +508,8 @@
         </ul>
       </div>
       <div class="card rep-card reveal rep-more">
-        <span class="set">Set 05 — Signature</span>
-        <h3>Andalusian &amp; Arabic</h3>
+        <span class="set" data-i18n="set5">Set 05 — Signature</span>
+        <h3 data-i18n="s5">Andalusian &amp; Arabic</h3>
         <ul>
           <li><a href="https://tabs.ultimate-guitar.com/tab/lena-chamamyan/lamma-bada-yatathanna-chords-1818953" target="_blank" rel="noopener">Lamma Bada Yatathanna</a><a class="sp" href="https://open.spotify.com/search/Lamma%20Bada%20Yatathanna" target="_blank" rel="noopener" aria-label="Lamma Bada Yatathanna on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
           <li><a href="https://tabs.ultimate-guitar.com/tab/6047888" target="_blank" rel="noopener">Habibi Ya Nour El Ain</a><a class="sp" href="https://open.spotify.com/search/Habibi%20Ya%20Nour%20El%20Ain%20Amr%20Diab" target="_blank" rel="noopener" aria-label="Habibi Ya Nour El Ain on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
@@ -511,7 +525,7 @@
       </div>
       <div class="card rep-card reveal rep-more">
         <span class="set">Set 06</span>
-        <h3>Special Occasions</h3>
+        <h3 data-i18n="s6">Special Occasions</h3>
         <ul>
           <li><a href="https://tabs.ultimate-guitar.com/tab/santana/smooth-chords-210966" target="_blank" rel="noopener">Smooth</a><a class="sp" href="https://open.spotify.com/search/Smooth%20Santana%20ft.%20Rob%20Thomas" target="_blank" rel="noopener" aria-label="Smooth on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
           <li><a href="https://tabs.ultimate-guitar.com/tab/misc-soundtrack/aashiqui-2-tum-hi-ho-chords-1244521" target="_blank" rel="noopener">Tum Hi Ho</a><a class="sp" href="https://open.spotify.com/search/Tum%20Hi%20Ho%20Arijit%20Singh" target="_blank" rel="noopener" aria-label="Tum Hi Ho on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33.36.22.48.7.25 1.07zm.11-2.85c-3.23-1.92-8.55-2.09-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z"/></svg></a></li>
@@ -531,13 +545,13 @@
   <section id="contact">
     <div class="card contact-card reveal">
       <div>
-        <span class="kicker" style="display:inline-flex; align-items:center; gap:10px; font-size:12px; letter-spacing:0.24em; text-transform:uppercase; color:var(--amber); margin-bottom:14px;">04 — Contact</span>
-        <h2>Book an evening</h2>
-        <p class="sub">Hotel &amp; restaurant residencies, bar sets, private events. Tell me about your venue and your night.</p>
+        <span class="kicker" style="display:inline-flex; align-items:center; gap:10px; font-size:12px; letter-spacing:0.24em; text-transform:uppercase; color:var(--amber); margin-bottom:14px;" data-i18n="k4">04 — Contact</span>
+        <h2 data-i18n="h4">Book an evening</h2>
+        <p class="sub" data-i18n="contactSub">Hotel &amp; restaurant residencies, bar sets, private events. Tell me about your venue and your night.</p>
         <div class="contact-rows">
           <a class="contact-row" href="mailto:amineshady6@gmail.com">
             <span class="ico">✉</span>
-            <span><span class="lbl">Email</span>amineshady6@gmail.com</span>
+            <span><span class="lbl" data-i18n="lblEmail">Email</span>amineshady6@gmail.com</span>
           </a>
           <a class="contact-row" href="https://wa.me/212654583156?text=Hi%20Aminotee%2C%20I%27d%20like%20to%20ask%20about%20booking%20live%20piano." target="_blank" rel="noopener">
             <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.93L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.09.9.88-3.01-.2-.31a8.2 8.2 0 1 1 6.89 3.75zm4.5-6.14c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.45-1.37-1.7-.14-.24-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.16 1.74 2.65 4.2 3.72.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.18.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg></span>
@@ -553,8 +567,8 @@
         <div class="qr-tile">
           <img src="assets/qr.svg" alt="QR code linking to aminotee.github.io" width="150" height="150">
         </div>
-        <p class="qr-caption">Scan to keep this page</p>
-        <a class="btn btn-primary" href="mailto:amineshady6@gmail.com">Send a message</a>
+        <p class="qr-caption" data-i18n="qrCap">Scan to keep this page</p>
+        <a class="btn btn-primary" href="mailto:amineshady6@gmail.com" data-i18n="ctaSend">Send a message</a>
       </div>
     </div>
   </section>
@@ -571,14 +585,82 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+  /* ---------- language ---------- */
+  const FR = {
+    navAbout: "À propos", navWatch: "Vidéos", navRep: "Répertoire", navBook: "Réserver",
+    heroPill: "Pianiste · Sets live",
+    heroTag: "Piano live pour lounges d'hôtel, bars et événements privés — standards de jazz, classiques sentimentaux et morceaux aux accents andalous, pensés pour la salle.",
+    heroTagAlt: "Pianist for hotels, bars and private events",
+    ctaWatch: "Voir & écouter", ctaBook: "Réserver une soirée",
+    k1: "01 — À propos", h1: "La musique qui habite la salle",
+    aboutP1: "<strong>Aminotee</strong> est un pianiste qui joue pour des lounges d'hôtel, des bars, des restaurants et des événements privés. Le répertoire est construit autour de ce qu'une salle a envie d'entendre pendant qu'on dîne, discute et se détend : des standards de jazz chaleureux, des classiques sentimentaux et du lounge tout en douceur — auxquels s'ajoutent des morceaux aux accents andalous et arabes que peu de pianistes de lounge proposent, ce qui donne au lieu une couleur locale unique.",
+    aboutP2: "À côté des standards, je <strong>compose ma propre musique</strong> — des pièces douces et ambient, du jazz et du blues — pour qu'un lieu ait son propre son plutôt qu'une playlist déjà entendue partout.",
+    tag1: "Standards de jazz", tag2: "Sets lounge & bar", tag3: "Andalou · Arabe",
+    tag4: "Compositions originales", tag5: "Demandes en direct",
+    k2: "02 — Voir & écouter", h2: "Moments live",
+    bandCap: "Live · Bibliothèque",
+    vt1: "Concert", vc1: "Set live",
+    vt2: "Solo", vc2: "Piano solo",
+    vt3: "Duo", vc3: "Piano & violon",
+    k3: "03 — Répertoire", h3: "Six sets, une soirée",
+    repHint: "Touchez un titre pour les accords, ou l'icône Spotify pour l'écouter.",
+    set5: "Set 05 — Signature",
+    s1: "Standards de jazz", s2: "Classiques sentimentaux", s3: "Lounge",
+    s4: "Classique", s5: "Andalou & Arabe", s6: "Occasions spéciales",
+    repShow: "Afficher les 6 sets", repHide: "Afficher moins de sets",
+    k4: "04 — Contact", h4: "Réserver une soirée",
+    contactSub: "Résidences en hôtel et restaurant, sets en bar, événements privés. Parlez-moi de votre lieu et de votre soirée.",
+    lblEmail: "E-mail", qrCap: "Scannez pour garder cette page",
+    ctaSend: "Envoyer un message"
+  };
+  const EN = { repShow: "Show all 6 sets", repHide: "Show fewer sets" };
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    EN[el.dataset.i18n] = el.textContent;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    EN[el.dataset.i18nHtml] = el.innerHTML;
+  });
+
+  let lang = 'en';
+  const langToggle = document.getElementById('langToggle');
+
+  function setLang(next) {
+    lang = next === 'fr' ? 'fr' : 'en';
+    const dict = lang === 'fr' ? FR : EN;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const v = dict[el.dataset.i18n];
+      if (v !== undefined) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const v = dict[el.dataset.i18nHtml];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    langToggle.querySelectorAll('span').forEach(sp => {
+      sp.classList.toggle('on', sp.dataset.lang === lang);
+    });
+    if (repToggle) {
+      repToggle.textContent = repGrid.classList.contains('expanded')
+        ? dict.repHide : dict.repShow;
+    }
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+
   const repGrid = document.querySelector('.rep-grid');
   const repToggle = document.getElementById('repToggle');
   repToggle.addEventListener('click', () => {
     const open = repGrid.classList.toggle('expanded');
-    repToggle.textContent = open ? 'Show fewer sets' : 'Show all 6 sets';
+    const dict = lang === 'fr' ? FR : EN;
+    repToggle.textContent = open ? dict.repHide : dict.repShow;
     repToggle.setAttribute('aria-expanded', open);
     if (!open) document.getElementById('repertoire').scrollIntoView({behavior:'smooth'});
   });
+
+  langToggle.addEventListener('click', () => setLang(lang === 'fr' ? 'en' : 'fr'));
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en'));
 </script>
 
 </body>
