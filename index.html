@@ -90,11 +90,7 @@
     padding:8px 14px; border-radius:999px; transition:color .25s, background .25s;
   }
   .nav-links a:hover{color:var(--ink); background:var(--glass-hi);}
-  .nav-links a.nav-cta{
-    color:#161006; background:var(--amber); font-weight:500;
-  }
-  .nav-links a.nav-cta:hover{background:var(--amber-hi);}
-  @media (max-width:720px){ .nav-links a:not(.nav-cta){display:none;} }
+  @media (max-width:560px){ .nav-links a{display:none;} }
   .lang{
     display:inline-flex; margin-left:6px; padding:0; cursor:pointer;
     background:transparent; border:1px solid var(--line); border-radius:999px;
@@ -375,7 +371,6 @@
     <a href="#about" data-i18n="navAbout">About</a>
     <a href="#videos" data-i18n="navWatch">Watch</a>
     <a href="#repertoire" data-i18n="navRep">Repertoire</a>
-    <a class="nav-cta" href="#contact" data-i18n="navBook">Book</a>
     <button class="lang" id="langToggle" type="button" aria-label="Language / Langue">
       <span data-lang="en">EN</span><span data-lang="fr">FR</span>
     </button>
@@ -601,7 +596,7 @@
 
   /* ---------- language ---------- */
   const FR = {
-    navAbout: "À propos", navWatch: "Vidéos", navRep: "Répertoire", navBook: "Réserver",
+    navAbout: "À propos", navWatch: "Vidéos", navRep: "Répertoire",
     heroPill: "Pianiste · Sets live",
     heroTag: "Piano live pour lounges d'hôtel, bars et événements privés — standards de jazz, classiques sentimentaux et morceaux aux accents andalous, pensés pour la salle.",
     heroTagAlt: "Pianist for hotels, bars and private events",
