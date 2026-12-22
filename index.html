@@ -735,6 +735,34 @@
     });
   });
 
+  // Download every clip as soon as the page has opened, top to bottom, two at a
+  // time. iPhones ignore preload="auto", so the files are fetched by hand. A clip
+  // played before its turn simply streams, and its own download is dropped.
+  const queue = [...clips];
+  async function downloadNext() {
+    const v = queue.shift();
+    if (!v) return;
+    const begun = () => v.parentNode.classList.contains('started') || !v.paused;
+    if (!begun()) {
+      const stop = new AbortController();
+      const drop = () => stop.abort();
+      v.addEventListener('play', drop, { once: true });
+      try {
+        const file = await fetch(v.getAttribute('src'), { signal: stop.signal });
+        if (!file.ok) throw new Error(file.status);
+        const data = await file.blob();
+        if (!begun()) { v.src = URL.createObjectURL(data); v.preload = 'auto'; }
+      } catch (e) {
+        if (!stop.signal.aborted) v.preload = 'auto';   // let the browser try
+      }
+      v.removeEventListener('play', drop);
+    }
+    downloadNext();
+  }
+  const startDownloads = () => { downloadNext(); downloadNext(); };
+  if (document.readyState === 'complete') startDownloads();
+  else addEventListener('load', startDownloads);
+
   // spoken names for the player buttons, in the page's language
   function labelClips() {
     const fr = document.documentElement.lang === 'fr';
