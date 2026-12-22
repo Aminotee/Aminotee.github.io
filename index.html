@@ -213,11 +213,13 @@
     border-radius:var(--r);
     transition:border-color .3s ease, transform .3s ease, box-shadow .3s ease, background .3s ease;
   }
-  .card:hover{
-    border-color:rgba(111,220,255,0.35);
-    background:var(--glass-hi);
-    box-shadow:0 12px 44px rgba(0,0,0,0.35), 0 0 0 1px rgba(111,220,255,0.08);
-    transform:translateY(-3px);
+  @media (hover:hover){
+    .card:hover{
+      border-color:rgba(111,220,255,0.35);
+      background:var(--glass-hi);
+      box-shadow:0 12px 44px rgba(0,0,0,0.35), 0 0 0 1px rgba(111,220,255,0.08);
+      transform:translateY(-3px);
+    }
   }
 
   /* ---------- About ---------- */
@@ -265,21 +267,67 @@
   /* ---------- Videos ---------- */
   /* each card's width follows its clip's shape (--ar), so a row ends level */
   .video-rows{display:grid; gap:22px;}
-  .video-row{display:flex; gap:22px; align-items:flex-start;}
+  .video-row{display:flex; gap:22px;}
   .video-card{overflow:hidden; flex:var(--ar) 1 0; min-width:0;}
   @media (max-width:640px){
     .video-row{flex-direction:column;}
     .video-card{flex:none; width:100%;}
     .video-row.swipe{
       flex-direction:row; gap:14px; margin:0 -24px; padding:0 24px;
-      overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 24px;
-      scrollbar-width:none;
+      overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+      overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch;
     }
     .video-row.swipe::-webkit-scrollbar{display:none;}
-    .video-row.swipe .video-card{width:68%; scroll-snap-align:start;}
+    .video-row.swipe .video-card{
+      width:76%; scroll-snap-align:center; scroll-snap-stop:always;
+      opacity:1; transform:none;
+    }
   }
-  .video-card:hover{transform:translateY(-2px);}
-  .video-frame{width:100%; height:auto; background:#000; display:block;}
+  .video-frame{width:100%; height:auto; background:#000; display:block; object-fit:cover;}
+
+  /* own player: the phone's built-in controls dim the clip and catch swipes */
+  .player{position:relative; background:#000;}
+  .player button{
+    -webkit-appearance:none; appearance:none; border:0; padding:0; margin:0;
+    background:none; color:#fff; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .player .tap{position:absolute; inset:0; width:100%; height:100%; display:grid; place-items:center;}
+  .player .tap:focus-visible{outline-offset:-4px;}
+  .player .tap i{
+    width:62px; height:62px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(7,4,20,0.55); border:1px solid rgba(255,255,255,0.4);
+    transition:opacity .2s ease, background .2s ease;
+  }
+  .player .tap svg{width:26px; height:26px; margin-left:3px;}
+  .player.playing .tap i{opacity:0;}
+  .player.waiting .tap i{opacity:1; border-top-color:transparent; animation:spin .8s linear infinite;}
+  .player.waiting .tap svg{opacity:0;}
+  @keyframes spin{to{transform:rotate(1turn);}}
+  @media (hover:hover){ .player .tap:hover i{background:rgba(7,4,20,0.8);} }
+  .player .bar{
+    position:absolute; left:0; right:0; bottom:0; display:none; align-items:center;
+    gap:4px; padding:18px 6px 2px 14px;
+    background:linear-gradient(transparent, rgba(7,4,20,0.75));
+  }
+  .player.started .bar{display:flex;}
+  .player .bar button{width:40px; height:40px; flex:none; display:grid; place-items:center;}
+  .player .bar svg{width:20px; height:20px;}
+  .player .seek{
+    -webkit-appearance:none; appearance:none; flex:1; min-width:0; height:28px; margin:0;
+    background:none; cursor:pointer; --at:0%;
+  }
+  .player .seek::-webkit-slider-runnable-track{
+    height:4px; border-radius:4px;
+    background:linear-gradient(90deg, var(--accent) var(--at), rgba(255,255,255,0.35) var(--at));
+  }
+  .player .seek::-moz-range-track{height:4px; border-radius:4px; background:rgba(255,255,255,0.35);}
+  .player .seek::-moz-range-progress{height:4px; border-radius:4px; background:var(--accent);}
+  .player .seek::-webkit-slider-thumb{
+    -webkit-appearance:none; width:14px; height:14px; margin-top:-5px; border-radius:50%; background:#fff;
+  }
+  .player .seek::-moz-range-thumb{width:14px; height:14px; border:0; border-radius:50%; background:#fff;}
+  .player:fullscreen{display:grid; place-items:center;}
+  .player:fullscreen .video-frame{width:100%; height:100%; aspect-ratio:auto !important; object-fit:contain;}
   .video-caption{
     display:flex; align-items:center; gap:10px;
     padding:14px 18px; font-size:14px; color:var(--dim);
@@ -475,35 +523,35 @@
     <div class="video-rows">
       <div class="video-row">
         <div class="card video-card reveal" style="--ar:1.2364">
-          <video class="video-frame" style="aspect-ratio:816/660" controls preload="metadata" playsinline poster="assets/full-band-poster.jpg" src="videos/full-band.mp4"></video>
+          <video class="video-frame" style="aspect-ratio:816/660" controls preload="none" playsinline poster="assets/full-band-poster.jpg" src="videos/full-band.mp4"></video>
           <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc4">With the full band</span></p>
         </div>
         <div class="card video-card reveal" style="--ar:1.1727">
-          <video class="video-frame" style="aspect-ratio:842/718" controls preload="metadata" playsinline poster="assets/on-the-keys-poster.jpg" src="videos/on-the-keys.mp4"></video>
+          <video class="video-frame" style="aspect-ratio:842/718" controls preload="none" playsinline poster="assets/on-the-keys-poster.jpg" src="videos/on-the-keys.mp4"></video>
           <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc5">On the keys</span></p>
         </div>
       </div>
       <div class="video-row swipe">
         <div class="card video-card reveal" style="--ar:0.5621">
-          <video class="video-frame" style="aspect-ratio:670/1192" controls preload="metadata" playsinline poster="assets/with-singer-poster.jpg" src="videos/with-singer.mp4"></video>
+          <video class="video-frame" style="aspect-ratio:670/1192" controls preload="none" playsinline poster="assets/with-singer-poster.jpg" src="videos/with-singer.mp4"></video>
           <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc6">With a singer</span></p>
         </div>
         <div class="card video-card reveal" style="--ar:0.5625">
-          <video class="video-frame" style="aspect-ratio:720/1280" controls preload="metadata" playsinline poster="assets/library-duo-poster.jpg" src="videos/library-duo.mp4"></video>
-          <p class="video-caption"><span class="video-tag" data-i18n="vt3">Duo</span><span data-i18n="vc7">Piano &amp; violin, library concert</span></p>
+          <video class="video-frame" style="aspect-ratio:1080/1920" controls preload="none" playsinline poster="assets/perfm1-poster.jpg" src="videos/perfm1.mp4"></video>
+          <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc1">Live set</span></p>
         </div>
         <div class="card video-card reveal" style="--ar:0.5625">
-          <video class="video-frame" style="aspect-ratio:1080/1920" controls preload="metadata" playsinline poster="assets/perfm1-poster.jpg" src="videos/perfm1.mp4"></video>
-          <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc1">Live set</span></p>
+          <video class="video-frame" style="aspect-ratio:720/1280" controls preload="none" playsinline poster="assets/library-duo-poster.jpg" src="videos/library-duo.mp4"></video>
+          <p class="video-caption"><span class="video-tag" data-i18n="vt3">Duo</span><span data-i18n="vc7">Library concert</span></p>
         </div>
       </div>
       <div class="video-row">
         <div class="card video-card reveal" style="--ar:1.7667">
-          <video class="video-frame" style="aspect-ratio:848/480" controls preload="metadata" playsinline poster="assets/trio-live-poster.jpg" src="videos/trio-live.mp4"></video>
+          <video class="video-frame" style="aspect-ratio:848/480" controls preload="none" playsinline poster="assets/trio-live-poster.jpg" src="videos/trio-live.mp4"></video>
           <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc8">With two guitars</span></p>
         </div>
         <div class="card video-card reveal" style="--ar:1.2617">
-          <video class="video-frame" style="aspect-ratio:1080/856" controls preload="metadata" playsinline poster="assets/solos2-poster.jpg" src="videos/solos2.mp4"></video>
+          <video class="video-frame" style="aspect-ratio:1080/856" controls preload="none" playsinline poster="assets/solos2-poster.jpg" src="videos/solos2.mp4"></video>
           <p class="video-caption"><span class="video-tag" data-i18n="vt3">Duo</span><span data-i18n="vc3">Piano &amp; violin</span></p>
         </div>
       </div>
@@ -628,10 +676,77 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // starting one clip pauses the others
-  const clips = document.querySelectorAll('.video-frame');
-  clips.forEach(v => v.addEventListener('play', () =>
-    clips.forEach(o => { if (o !== v) o.pause(); })));
+  /* ---------- video player ---------- */
+  const ICON = {
+    play: '<path d="M7 4.5v15l12.5-7.5z"/>',
+    sound: '<path d="M4 9v6h4l5 4.5v-15L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    muted: '<path d="M4 9v6h4l5 4.5v-15L8 9z"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  const icon = n => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + ICON[n] + '</svg>';
+  const clips = [...document.querySelectorAll('.video-frame')];
+
+  clips.forEach(v => {
+    const box = document.createElement('div');
+    box.className = 'player';
+    v.before(box);
+    box.append(v);
+    v.removeAttribute('controls');
+    box.insertAdjacentHTML('beforeend',
+      '<button class="tap" type="button"><i>' + icon('play') + '</i></button>' +
+      '<div class="bar"><input class="seek" type="range" min="0" max="1000" value="0">' +
+      '<button class="mute" type="button">' + icon('sound') + '</button>' +
+      '<button class="full" type="button">' + icon('full') + '</button></div>');
+    const seek = box.querySelector('.seek'), mute = box.querySelector('.mute');
+    const is = (name, on) => box.classList.toggle(name, on);
+    const place = () => {
+      const at = v.duration ? v.currentTime / v.duration : 0;
+      seek.value = at * 1000;
+      seek.style.setProperty('--at', at * 100 + '%');
+    };
+
+    box.querySelector('.tap').addEventListener('click', () => {
+      if (!v.paused) return v.pause();
+      is('waiting', v.readyState < 3);
+      const started = v.play();
+      if (started) started.catch(() => { is('waiting', false); is('playing', false); });
+    });
+    v.addEventListener('play', () => {
+      is('started', true); is('playing', true); labelClips();
+      clips.forEach(o => { if (o !== v) o.pause(); });
+    });
+    v.addEventListener('pause', () => { is('playing', false); is('waiting', false); labelClips(); });
+    v.addEventListener('waiting', () => is('waiting', !v.paused));
+    v.addEventListener('playing', () => is('waiting', false));
+    v.addEventListener('timeupdate', () => { is('waiting', false); place(); });
+    v.addEventListener('ended', () => {        // back to the cover picture
+      is('started', false); is('playing', false);
+      v.load(); place(); labelClips();
+    });
+    seek.addEventListener('input', () => {
+      if (v.duration) { v.currentTime = seek.value / 1000 * v.duration; place(); }
+    });
+    mute.addEventListener('click', () => { v.muted = !v.muted; });
+    v.addEventListener('volumechange', () => { mute.innerHTML = icon(v.muted ? 'muted' : 'sound'); });
+    box.querySelector('.full').addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (box.requestFullscreen) box.requestFullscreen();
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();   // iPhone
+    });
+  });
+
+  // spoken names for the player buttons, in the page's language
+  function labelClips() {
+    const fr = document.documentElement.lang === 'fr';
+    clips.forEach(v => {
+      const box = v.parentNode, set = (q, t) => box.querySelector(q).setAttribute('aria-label', t);
+      const name = box.parentNode.querySelector('.video-caption span:last-child').textContent;
+      set('.tap', (v.paused ? (fr ? 'Lire' : 'Play') : 'Pause') + ' : ' + name);
+      set('.seek', 'Position');
+      set('.mute', fr ? 'Couper ou remettre le son' : 'Sound on or off');
+      set('.full', fr ? 'Plein écran' : 'Full screen');
+    });
+  }
 
   /* ---------- language ---------- */
   const FR = {
@@ -650,7 +765,7 @@
     vt1: "Concert", vc1: "Set live",
     vt3: "Duo", vc3: "Piano & violon",
     vc4: "Avec le groupe au complet", vc5: "Aux claviers", vc6: "Avec une chanteuse",
-    vc7: "Piano & violon, concert en bibliothèque", vc8: "Avec deux guitares",
+    vc7: "Concert en bibliothèque", vc8: "Avec deux guitares",
     k3: "03 — Répertoire", h3: "Six sets, une soirée",
     repHint: "Touchez un titre pour les accords, ou l'icône Spotify pour l'écouter.",
     set5: "Set 05 — Signature",
@@ -688,6 +803,7 @@
     langToggle.querySelectorAll('span').forEach(sp => {
       sp.classList.toggle('on', sp.dataset.lang === lang);
     });
+    labelClips();
     try { localStorage.setItem('lang', lang); } catch (e) {}
   }
 
