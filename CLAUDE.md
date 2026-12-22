@@ -54,3 +54,8 @@ ffmpeg -i in.mp4 -vf "crop=W:H:X:Y" -c:v libx264 -crf 24 -pix_fmt yuv420p \
 
 Use `cropdetect` to find the crop box, and generate a poster frame into
 `assets/<name>-poster.jpg`.
+
+iPhone clips are often HDR (`color_transfer=arib-std-b67`) and carry the GPS
+location. Tone-map HDR to bt709 (`zscale` + `tonemap=mobius`) and always pass
+`-map_metadata -1`. In `index.html`, set `--ar` on the card to W divided by H:
+card widths follow it so every row of clips ends level.

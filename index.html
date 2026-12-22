@@ -263,10 +263,21 @@
   }
 
   /* ---------- Videos ---------- */
-  .video-grid{display:grid; grid-template-columns:minmax(0,0.5625fr) minmax(0,1.2617fr); gap:22px; align-items:start;}
-  @media (max-width:640px){ .video-grid{grid-template-columns:1fr;} }
-  .video-col{display:grid; gap:22px; align-content:start;}
-  .video-card{overflow:hidden;}
+  /* each card's width follows its clip's shape (--ar), so a row ends level */
+  .video-rows{display:grid; gap:22px;}
+  .video-row{display:flex; gap:22px; align-items:flex-start;}
+  .video-card{overflow:hidden; flex:var(--ar) 1 0; min-width:0;}
+  @media (max-width:640px){
+    .video-row{flex-direction:column;}
+    .video-card{flex:none; width:100%;}
+    .video-row.swipe{
+      flex-direction:row; gap:14px; margin:0 -24px; padding:0 24px;
+      overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 24px;
+      scrollbar-width:none;
+    }
+    .video-row.swipe::-webkit-scrollbar{display:none;}
+    .video-row.swipe .video-card{width:68%; scroll-snap-align:start;}
+  }
   .video-card:hover{transform:translateY(-2px);}
   .video-frame{width:100%; height:auto; background:#000; display:block;}
   .video-caption{
@@ -457,16 +468,39 @@
       1) Put an .mp4 in the /videos folder of this repo, add a poster image in /assets,
          then copy one of the video-card blocks below and point src/poster at the new files.
          Set style="aspect-ratio:W/H" to the video's real dimensions.
+         and --ar to the same W divided by H, so its row still ends level.
     -->
-    <div class="video-grid">
-      <div class="video-col">
-        <div class="card video-card reveal">
+    <div class="video-rows">
+      <div class="video-row">
+        <div class="card video-card reveal" style="--ar:1.2364">
+          <video class="video-frame" style="aspect-ratio:816/660" controls preload="metadata" playsinline poster="assets/full-band-poster.jpg" src="videos/full-band.mp4"></video>
+          <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc4">With the full band</span></p>
+        </div>
+        <div class="card video-card reveal" style="--ar:1.1727">
+          <video class="video-frame" style="aspect-ratio:842/718" controls preload="metadata" playsinline poster="assets/on-the-keys-poster.jpg" src="videos/on-the-keys.mp4"></video>
+          <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc5">On the keys</span></p>
+        </div>
+      </div>
+      <div class="video-row swipe">
+        <div class="card video-card reveal" style="--ar:0.5621">
+          <video class="video-frame" style="aspect-ratio:670/1192" controls preload="metadata" playsinline poster="assets/with-singer-poster.jpg" src="videos/with-singer.mp4"></video>
+          <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc6">With a singer</span></p>
+        </div>
+        <div class="card video-card reveal" style="--ar:0.5625">
+          <video class="video-frame" style="aspect-ratio:720/1280" controls preload="metadata" playsinline poster="assets/library-duo-poster.jpg" src="videos/library-duo.mp4"></video>
+          <p class="video-caption"><span class="video-tag" data-i18n="vt3">Duo</span><span data-i18n="vc7">Piano &amp; violin, library concert</span></p>
+        </div>
+        <div class="card video-card reveal" style="--ar:0.5625">
           <video class="video-frame" style="aspect-ratio:1080/1920" controls preload="metadata" playsinline poster="assets/perfm1-poster.jpg" src="videos/perfm1.mp4"></video>
           <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc1">Live set</span></p>
         </div>
       </div>
-      <div class="video-col">
-        <div class="card video-card reveal">
+      <div class="video-row">
+        <div class="card video-card reveal" style="--ar:1.7667">
+          <video class="video-frame" style="aspect-ratio:848/480" controls preload="metadata" playsinline poster="assets/trio-live-poster.jpg" src="videos/trio-live.mp4"></video>
+          <p class="video-caption"><span class="video-tag" data-i18n="vt1">Performance</span><span data-i18n="vc8">With two guitars</span></p>
+        </div>
+        <div class="card video-card reveal" style="--ar:1.2617">
           <video class="video-frame" style="aspect-ratio:1080/856" controls preload="metadata" playsinline poster="assets/solos2-poster.jpg" src="videos/solos2.mp4"></video>
           <p class="video-caption"><span class="video-tag" data-i18n="vt3">Duo</span><span data-i18n="vc3">Piano &amp; violin</span></p>
         </div>
@@ -595,6 +629,11 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+  // starting one clip pauses the others
+  const clips = document.querySelectorAll('.video-frame');
+  clips.forEach(v => v.addEventListener('play', () =>
+    clips.forEach(o => { if (o !== v) o.pause(); })));
+
   /* ---------- language ---------- */
   const FR = {
     navAbout: "À propos", navWatch: "Vidéos", navRep: "Répertoire",
@@ -611,6 +650,8 @@
     bandCap: "Live · Sur scène",
     vt1: "Concert", vc1: "Set live",
     vt3: "Duo", vc3: "Piano & violon",
+    vc4: "Avec le groupe au complet", vc5: "Aux claviers", vc6: "Avec une chanteuse",
+    vc7: "Piano & violon, concert en bibliothèque", vc8: "Avec deux guitares",
     k3: "03 — Répertoire", h3: "Six sets, une soirée",
     repHint: "Touchez un titre pour les accords, ou l'icône Spotify pour l'écouter.",
     set5: "Set 05 — Signature",
