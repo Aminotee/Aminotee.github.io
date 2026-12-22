@@ -31,9 +31,10 @@ def unescape(text):
 
 def site_sets():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    section = html[html.index('id="repertoire"'):html.index('id="contact"')]
+    start = html.index('id="repertoire"')
+    section = html[start:html.index("</section>", start)]
     found = re.findall(
-        r'<h3>(.*?)</h3>\s*<ul>(.*?)</ul>', section, re.S)
+        r'<h3[^>]*>(.*?)</h3>\s*<ul>(.*?)</ul>', section, re.S)
     return [(unescape(name),
              [unescape(x) for x in re.findall(r"<li>(.*?)</li>", body)])
             for name, body in found]

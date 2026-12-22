@@ -149,7 +149,7 @@ def main():
     path = ROOT / "index.html"
     page = path.read_text(encoding="utf-8")
     head, rest = page.split('id="repertoire"', 1)
-    body, tail = rest.split('id="contact"', 1)
+    body, tail = rest.split("</section>", 1)
 
     songs = [row for _, rows in load_sets() for row in rows]
     cursor = {"i": 0}
@@ -174,7 +174,7 @@ def main():
         raise SystemExit("song count mismatch: html=%d data=%d"
                          % (cursor["i"], len(songs)))
 
-    path.write_text(head + 'id="repertoire"' + body + 'id="contact"' + tail,
+    path.write_text(head + 'id="repertoire"' + body + "</section>" + tail,
                     encoding="utf-8")
     print("linked %d songs — chords: %d exact / %d search; "
           "spotify: %d exact / %d search"
