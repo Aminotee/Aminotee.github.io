@@ -1,6 +1,6 @@
 # Aminotee.github.io — working notes
 
-Single-page portfolio for Aminotee, a jazz/lounge pianist. No build step:
+Single-page portfolio for Amine, a jazz/lounge pianist. No build step:
 `index.html` is hand-written, with media in `assets/` and `videos/`.
 
 ## Repertoire must stay in sync with the source PDF

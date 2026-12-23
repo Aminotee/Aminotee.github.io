@@ -218,7 +218,7 @@ def build():
         "hotel_piano_repertoire.pdf", pagesize=A4,
         leftMargin=2 * cm, rightMargin=2 * cm,
         topMargin=2.3 * cm, bottomMargin=2 * cm,
-        title="Hotel Piano Repertoire", author="Aminotee",
+        title="Hotel Piano Repertoire", author="Amine",
     )
     story = [
         Paragraph("Hotel Piano Repertoire", title),
